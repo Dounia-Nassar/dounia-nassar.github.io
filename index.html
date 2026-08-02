@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dounia Nassar — Data Scientist & ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #1F4E79;
+    --navy-d:  #0D2B45;
+    --navy-l:  #2E6DA4;
+    --gold:    #C9980A;
+    --gold-l:  #F0B429;
+    --white:   #FFFFFF;
+    --off:     #F7F8FA;
+    --gray-1:  #F0F2F5;
+    --gray-2:  #E2E8F0;
+    --gray-3:  #94A3B8;
+    --text:    #1E293B;
+    --text-2:  #475569;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Sora', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; height: 64px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-2); }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.85rem; font-weight: 500; color: var(--navy); }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--text-2); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--navy); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 100px 5% 60px; gap: 4rem; background: var(--white); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; right: -200px; top: -200px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(31,78,121,0.05) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); background: rgba(201,152,10,0.08); border: 1px solid rgba(201,152,10,0.25); padding: 0.35rem 0.85rem; border-radius: 100px; margin-bottom: 1.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.8rem, 4.5vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.5rem; color: var(--navy-d); }
+  .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-l) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: 1.1rem; color: var(--text-2); margin-bottom: 2rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1.5rem; font-family: 'Sora', sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; border-radius: 8px; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--navy); color: var(--white); box-shadow: 0 4px 14px rgba(31,78,121,0.25); }
+  .btn-primary:hover { background: var(--navy-d); transform: translateY(-2px); }
+  .btn-outline { background: var(--white); color: var(--navy); border: 1.5px solid var(--gray-2); }
+  .btn-outline:hover { border-color: var(--navy); transform: translateY(-2px); }
+  .hero-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--white); border: 1px solid var(--gray-2); border-radius: 16px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.05); transition: transform 0.2s, box-shadow 0.2s; }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .stat-card.navy { background: var(--navy); border-color: var(--navy); }
+  .stat-card.navy .stat-val, .stat-card.navy .stat-label { color: var(--white); }
+  .stat-card.navy .stat-label { opacity: 0.7; }
+  .stat-card.gold-card { background: rgba(201,152,10,0.9); border-color: var(--gold); }
+  .stat-card.gold-card .stat-val, .stat-card.gold-card .stat-label { color: var(--white); }
+  .stat-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .stat-val { font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 500; color: var(--navy); display: block; line-height: 1; margin-bottom: 0.25rem; }
+  .stat-label { font-size: 0.8rem; color: var(--gray-3); font-weight: 500; }
+
+  section { padding: 6rem 5%; }
+  .section-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--navy-d); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--text-2); max-width: 500px; margin-bottom: 3.5rem; }
+
+  #skills { background: var(--off); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .skill-card { background: var(--white); border: 1px solid var(--gray-2); border-radius: 16px; padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--navy-l); }
+  .skill-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .skill-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(31,78,121,0.08); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .skill-card h3 { font-size: 0.875rem; font-weight: 600; color: var(--navy); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text-2); background: var(--gray-1); padding: 0.25rem 0.6rem; border-radius: 6px; transition: background 0.2s, color 0.2s; }
+  .skill-tag:hover { background: rgba(31,78,121,0.1); color: var(--navy); }
+
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--white); border: 1px solid var(--gray-2); border-radius: 20px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column; }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .project-card-top { height: 8px; background: var(--card-color, var(--navy)); }
+  .project-card-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+  .project-domain { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--gray-3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .project-title { font-size: 1.05rem; font-weight: 700; color: var(--navy-d); margin-bottom: 0.75rem; line-height: 1.3; }
+  .project-desc { font-size: 0.875rem; color: var(--text-2); line-height: 1.65; margin-bottom: 1.25rem; flex: 1; }
+  .project-metrics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .metric { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--navy); background: rgba(31,78,121,0.07); border: 1px solid rgba(31,78,121,0.15); padding: 0.25rem 0.6rem; border-radius: 6px; font-weight: 500; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .project-tag { font-size: 0.7rem; color: var(--text-2); background: var(--gray-1); padding: 0.2rem 0.55rem; border-radius: 6px; }
+  .project-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--gray-2); }
+  .project-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--navy); text-decoration: none; font-weight: 600; transition: gap 0.2s; }
+  .project-link:hover { gap: 0.65rem; }
+
+  #about { background: var(--off); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: var(--text-2); margin-bottom: 1.1rem; line-height: 1.8; font-size: 0.95rem; }
+  .about-text p strong { color: var(--text); }
+  .about-text .gold { color: var(--gold); font-weight: 600; }
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: flex; gap: 1.25rem; padding-bottom: 2rem; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-left { display: flex; flex-direction: column; align-items: center; }
+  .timeline-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); flex-shrink: 0; border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--gold); margin-top: 3px; }
+  .timeline-line { width: 2px; flex: 1; margin-top: 6px; background: linear-gradient(to bottom, var(--gold-l), var(--gray-2)); min-height: 30px; }
+  .timeline-item:last-child .timeline-line { display: none; }
+  .timeline-date { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); margin-bottom: 0.25rem; }
+  .timeline-title { font-size: 0.95rem; font-weight: 600; color: var(--navy-d); margin-bottom: 0.25rem; }
+  .timeline-desc { font-size: 0.825rem; color: var(--text-2); }
+
+  #contact { background: var(--navy-d); }
+  #contact .section-eyebrow { color: var(--gold-l); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: rgba(255,255,255,0.6); }
+  .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; max-width: 700px; margin: 0 auto; }
+  .contact-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 1.5rem; text-align: center; text-decoration: none; transition: background 0.2s, transform 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .contact-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+  .contact-card-icon { font-size: 1.5rem; }
+  .contact-card-label { font-size: 0.75rem; font-weight: 600; color: var(--gold-l); letter-spacing: 0.05em; text-transform: uppercase; }
+  .contact-card-val { font-size: 0.75rem; color: rgba(255,255,255,0.65); word-break: break-all; }
+
+  footer { background: var(--navy-d); text-align: center; padding: 1.5rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: rgba(255,255,255,0.3); border-top: 1px solid rgba(255,255,255,0.08); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 80px; }
+    .hero-right { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; max-width: 320px; }
+    .nav-links { display: none; }
+    section { padding: 4rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">DN<span>.</span>portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">✦ Open to Work — DS / ML Roles</div>
+    <h1>Dounia <em>Nassar</em></h1>
+    <p class="hero-sub">Data Scientist & Machine Learning Engineer.<br>I build models that turn raw data into real decisions.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+      <a href="https://github.com/Dounia-Nassar" target="_blank" class="btn btn-outline">GitHub ↗</a>
+      <a href="https://linkedin.com/in/dounia-nassar" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card navy">
+      <div class="stat-icon">🤖</div>
+      <span class="stat-val">7</span>
+      <span class="stat-label">ML Projects</span>
+    </div>
+
+    <div class="stat-card gold-card">
+      <div class="stat-icon">🎓</div>
+      <span class="stat-val" style="font-size:1.1rem; color:white;">AXSOS</span>
+      <span class="stat-label">Academy Graduate</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-eyebrow">// Technical Stack</div>
+  <h2 class="section-title">What I Work With</h2>
+  <p class="section-sub">Built through 7 real projects — not just tutorials.</p>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-icon">🧠</div><h3>Machine Learning</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag">Scikit-learn</span><span class="skill-tag">Regression</span><span class="skill-tag">Classification</span><span class="skill-tag">Clustering</span><span class="skill-tag">KNN</span><span class="skill-tag">Feature Engineering</span><span class="skill-tag">GridSearchCV</span><span class="skill-tag">EDA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-icon">🔮</div><h3>Deep Learning</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span><span class="skill-tag">ANN</span><span class="skill-tag">Dropout</span><span class="skill-tag">L2 Regularization</span><span class="skill-tag">SMOTE</span><span class="skill-tag">Keras Tuner</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-icon">📈</div><h3>Time Series</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag">ARIMA</span><span class="skill-tag">SARIMA</span><span class="skill-tag">pmdarima</span><span class="skill-tag">auto_arima</span><span class="skill-tag">ADF Test</span><span class="skill-tag">ACF / PACF</span><span class="skill-tag">Forecasting</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-icon">📊</div><h3>Data & Visualization</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span><span class="skill-tag">Tableau</span><span class="skill-tag">PCA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-icon">🔍</div><h3>Anomaly Detection</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag">KMeans</span><span class="skill-tag">IsolationForest</span><span class="skill-tag">SciPy cdist</span><span class="skill-tag">Distance Thresholding</span><span class="skill-tag">Unsupervised</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-icon">🛠</div><h3>Tools & Engineering</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git & GitHub</span><span class="skill-tag">Jupyter</span><span class="skill-tag">Google Colab</span><span class="skill-tag">MySQL</span><span class="skill-tag">AWS</span><span class="skill-tag">REST APIs</span><span class="skill-tag">OOP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-eyebrow">// Projects</div>
+  <h2 class="section-title">What I've Built</h2>
+  <p class="section-sub">End-to-end ML projects on real datasets — from raw data to insight.</p>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" style="--card-color:#1F4E79;">
+      <div class="project-card-top"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Public Safety · Time Series · Visualization</div>
+        <div class="project-title">Chicago Crime Data Analysis (2001–2022)</div>
+        <div class="project-desc">Analyzed 7.7 million crime records across 22 years. Uncovered district-level patterns, seasonal trends, rush hour spikes, and holiday hotspots. Built SARIMA forecasting models and an interactive Tableau dashboard for stakeholder reporting.</div>
+        <div class="project-metrics"><span class="metric">MAPE 2.61%</span><span class="metric">R² = 0.82</span><span class="metric">7.7M Records</span></div>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">SARIMA</span><span class="project-tag">pmdarima</span><span class="project-tag">Tableau</span><span class="project-tag">Seaborn</span></div>
+        <div class="project-footer">
+          <a href="https://github.com/Dounia-Nassar/Chicago-Crime-Data-Analysis-2001-2022-" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-color:#C9980A;">
+      <div class="project-card-top"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Finance · Classification · Deep Learning</div>
+        <div class="project-title">Adult Income Classification</div>
+        <div class="project-desc">Predicted whether individuals earn above or below $50K/year on 48,790 records. Built a complete pipeline with feature engineering, PCA, KMeans enrichment, GridSearchCV tuning, and an ANN with Keras Tuner optimization.</div>
+        <div class="project-metrics"><span class="metric">Accuracy 84%</span><span class="metric">F1 = 0.84</span><span class="metric">48,790 Records</span></div>
+        <div class="project-tags"><span class="project-tag">Scikit-learn</span><span class="project-tag">TensorFlow</span><span class="project-tag">Keras Tuner</span><span class="project-tag">SMOTE</span><span class="project-tag">PCA</span></div>
+        <div class="project-footer">
+          <a href="https://github.com/Dounia-Nassar/Adult-Income-Classification" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-color:#1ABC9C;">
+      <div class="project-card-top"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Finance · Clustering · Unsupervised Learning</div>
+        <div class="project-title">Customer Segmentation — Credit Cards</div>
+        <div class="project-desc">Segmented 850 credit card customers into 3 distinct behavioral profiles using KMeans. Used Elbow Plot and Silhouette Score for K selection. Applied PCA for 2D visualization and delivered actionable marketing recommendations per cluster.</div>
+        <div class="project-metrics"><span class="metric">K = 3 Clusters</span><span class="metric">850 Customers</span><span class="metric">0% Default</span></div>
+        <div class="project-tags"><span class="project-tag">KMeans</span><span class="project-tag">PCA</span><span class="project-tag">Seaborn</span><span class="project-tag">Scikit-learn</span></div>
+        <div class="project-footer">
+          <a href="https://github.com/Dounia-Nassar/Customer-Segmentation-Credit-Card" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-color:#E74C3C;">
+      <div class="project-card-top"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Finance · Anomaly Detection · Unsupervised</div>
+        <div class="project-title">Fraud Detection — Credit Card Transactions</div>
+        <div class="project-desc">Detected 40 fraudulent transactions in 10,000 unlabeled records using two independent models — KMeans distance thresholding and IsolationForest. Both models agreed on the exact same anomalies, giving high-confidence fraud flagging.</div>
+        <div class="project-metrics"><span class="metric">40 Frauds Found</span><span class="metric">0.4% Rate</span><span class="metric">2 Models Agree</span></div>
+        <div class="project-tags"><span class="project-tag">KMeans</span><span class="project-tag">IsolationForest</span><span class="project-tag">SciPy</span><span class="project-tag">PCA</span></div>
+        <div class="project-footer">
+          <a href="https://github.com/Dounia-Nassar/Fraud-Detection-Credit-Card-Transactions" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-color:#8E44AD;">
+      <div class="project-card-top"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Retail · Regression · Feature Analysis</div>
+        <div class="project-title">Product Sales Prediction</div>
+        <div class="project-desc">Built a regression pipeline on 8,523 retail records to forecast item-level sales across multiple store outlets. Compared Linear Regression, Decision Tree, and ensemble models. Identified Item MRP as the strongest sales predictor through feature importance analysis.</div>
+        <div class="project-metrics"><span class="metric">R² = 0.589</span><span class="metric">MAE ≈ 740</span><span class="metric">8,523 Records</span></div>
+        <div class="project-tags"><span class="project-tag">Scikit-learn</span><span class="project-tag">Pandas</span><span class="project-tag">Matplotlib</span><span class="project-tag">Feature Engineering</span></div>
+        <div class="project-footer">
+          <a href="https://github.com/Dounia-Nassar/Prediction-Of-Product-Sales" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-eyebrow">// About Me</div>
+  <h2 class="section-title">My Story</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Computer Systems Engineering graduate</strong> from Al-Azhar University (GPA: 83.73%) who made a deliberate move into Data Science and Machine Learning.</p>
+      <p>I completed <span class="gold">AXSOS Academy's intensive DS & ML program</span> — where I built 7 end-to-end ML projects across finance, retail, public safety, and healthcare.</p>
+      <p>What drives me: <strong>what is the data actually telling us — and what should we do about it?</strong> I'm drawn to the modeling side — training, debugging, optimizing, and squeezing performance out of a stubborn dataset.</p>
+      <p>Currently <strong>open to junior DS/ML roles and internships</strong> — remote or Middle East based.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-left"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2019 – 2023</div>
+          <div class="timeline-title">B.Sc. Computer Systems Engineering</div>
+          <div class="timeline-desc">Al-Azhar University · GPA 83.73%</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-left"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2022 – 2023</div>
+          <div class="timeline-title">Backend Developer Intern</div>
+          <div class="timeline-desc">WorldNet & Work Without Borders · PHP, Laravel, MySQL</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-left"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2024 – 2025</div>
+          <div class="timeline-title">Data Science & ML Program</div>
+          <div class="timeline-desc">AXSOS Academy · 7 real-world ML projects completed</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-left"><div class="timeline-dot" style="background:var(--navy);box-shadow:0 0 0 2px var(--navy);"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Now</div>
+          <div class="timeline-title">Open to DS / ML Opportunities</div>
+          <div class="timeline-desc">Seeking junior roles & internships · Available remotely worldwide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-eyebrow">// Contact</div>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="section-sub">Open to junior Data Science and ML roles worldwide — available remotely.</p>
+  <div class="contact-grid">
+    <a href="mailto:dounia.nassar@outlook.com" class="contact-card">
+      <div class="contact-card-icon">✉️</div>
+      <div class="contact-card-label">Email</div>
+      <div class="contact-card-val">dounia.nassar@outlook.com</div>
+    </a>
+    <a href="https://linkedin.com/in/dounia-nassar" target="_blank" class="contact-card">
+      <div class="contact-card-icon">💼</div>
+      <div class="contact-card-label">LinkedIn</div>
+      <div class="contact-card-val">in/dounia-nassar</div>
+    </a>
+    <a href="https://github.com/Dounia-Nassar" target="_blank" class="contact-card">
+      <div class="contact-card-icon">🐙</div>
+      <div class="contact-card-label">GitHub</div>
+      <div class="contact-card-val">Dounia-Nassar</div>
+    </a>
+  </div>
+</section>
+
+<footer>Dounia Nassar · Data Scientist & ML Engineer · 2025</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
